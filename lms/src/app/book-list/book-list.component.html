@@ -1,0 +1,40 @@
+<div class="book-list-container">
+  <h2 class="title">Library Books</h2>
+  <table class="book-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let book of books">
+        <td>{{ book.bookId }}</td>
+        <td>{{ book.title }}</td>
+        <td>{{ book.author }}</td>
+        <td>
+          <span [class.available]="book.status === 'AVAILABLE'"
+                [class.borrowed]="book.status === 'BORROWED'">
+            {{ book.status }}
+          </span>
+        </td>
+        <td>
+          <button class="btn edit" (click)="editBook(book)">Edit</button>
+          <button class="btn delete" (click)="deleteBook(book.bookId)">Delete</button>
+          <button class="btn borrow" *ngIf="book.status === 'AVAILABLE'" (click)="markBorrowed(book.bookId)">
+            Borrow
+          </button>
+          <button class="btn return" *ngIf="book.status === 'BORROWED'" (click)="markReturned(book.bookId)">
+            Return
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<router-outlet></router-outlet>

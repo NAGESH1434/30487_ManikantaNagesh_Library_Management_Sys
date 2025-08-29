@@ -1,0 +1,68 @@
+<div class="container mt-4">
+  <h2>Add / Edit Rental</h2>
+
+  <form #rentalForm="ngForm" (ngSubmit)="onSubmit(rentalForm)">
+    
+    <!-- Select Member -->
+    <div class="form-group mb-3">
+      <label for="memberId">Select Member</label>
+      <select
+        id="memberId"
+        class="form-control"
+        name="memberId"
+        required
+        [(ngModel)]="rental.memberId">
+        <option value="" disabled selected>-- Select Member --</option>
+        <option *ngFor="let member of members" [value]="member.memberId">
+          {{ member.name }} ({{ member.email }})
+        </option>
+      </select>
+    </div>
+
+    <!-- Select Book -->
+    <div class="form-group mb-3">
+      <label for="bookId">Select Book</label>
+      <select
+        id="bookId"
+        class="form-control"
+        name="bookId"
+        required
+        [(ngModel)]="rental.bookId">
+        <option value="" disabled selected>-- Select Book --</option>
+        <option *ngFor="let book of books" [value]="book.bookId">
+          {{ book.title }} - {{ book.author }}
+        </option>
+      </select>
+    </div>
+
+    <!-- Rental Date -->
+    <div class="form-group mb-3">
+      <label for="rental_date">Rental Date</label>
+      <input
+        type="date"
+        id="rental_date"
+        class="form-control"
+        name="rental_date"
+        required
+        [min]="today"
+        [(ngModel)]="rental.rental_date" />
+    </div>
+
+    <!-- Return Date -->
+    <div class="form-group mb-3">
+      <label for="return_date">Return Date</label>
+      <input
+        type="date"
+        id="return_date"
+        class="form-control"
+        name="return_date"
+        [min]="today"
+        [(ngModel)]="rental.return_date" />
+    </div>
+
+    <!-- Submit Button -->
+    <button type="submit" class="btn btn-primary" [disabled]="!rentalForm.form.valid">
+      Save Rental
+    </button>
+  </form>
+</div>

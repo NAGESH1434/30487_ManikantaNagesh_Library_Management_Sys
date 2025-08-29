@@ -1,0 +1,30 @@
+<h2>{{ book.bookId ? 'Update Book' : 'Add Book' }}</h2>
+<form (ngSubmit)="saveBook()" #bookForm="ngForm">
+  <input [(ngModel)]="book.title" name="title" placeholder="Title" required #title="ngModel" />
+  <div *ngIf="title.invalid && title.touched" style="color: red; font-size: 12px;">
+    Title is required
+  </div>
+
+  <input [(ngModel)]="book.author" name="author" placeholder="Author" required #author="ngModel" />
+  <div *ngIf="author.invalid && author.touched" style="color: red; font-size: 12px;">
+    Author is required
+  </div>
+
+  <button type="submit" [disabled]="bookForm.invalid">
+    {{ book.bookId ? 'Update' : 'Add' }}
+  </button>
+</form>
+
+<h3>Books List</h3>
+<table>
+  <tr *ngFor="let b of books">
+    <td>{{ b.bookId }}</td>
+    <td>{{ b.title }}</td>
+    <td>{{ b.author }}</td>
+    <td>{{ b.status }}</td>
+    <td>
+      <button (click)="editBook(b)">Edit</button>
+      <button (click)="deleteBook(b.bookId)">Delete</button>
+    </td>
+  </tr>
+</table>

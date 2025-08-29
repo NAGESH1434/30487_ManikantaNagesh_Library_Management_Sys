@@ -1,0 +1,55 @@
+<div class="container">
+  <h2>{{ editing ? 'Edit Member' : 'Add Member' }}</h2>
+
+  <form (ngSubmit)="onSubmit()" #memberForm="ngForm">
+    <div>
+      <label>Name:</label>
+      <input [(ngModel)]="member.name" name="name" required #name="ngModel" />
+      <div *ngIf="name.invalid && name.touched" style="color: red; font-size: 12px;">
+        Name is required
+      </div>
+    </div>
+
+    <div>
+      <label>Email:</label>
+      <input [(ngModel)]="member.email" name="email" required type="email" #email="ngModel" />
+      <div *ngIf="email.invalid && email.touched" style="color: red; font-size: 12px;">
+        Valid email is required
+      </div>
+    </div>
+
+    <div>
+      <label>Phone:</label>
+      <input
+        [(ngModel)]="member.phone"
+        name="phone"
+        required
+        #phone="ngModel"
+        maxlength="10"
+        pattern="^[0-9]{10}$"
+      />
+      <div *ngIf="phone.errors?.['required'] && phone.touched" style="color: red; font-size: 12px;">
+        Phone number is required
+      </div>
+      <div *ngIf="phone.errors?.['pattern'] && phone.touched" style="color: red; font-size: 12px;">
+        Phone number must be exactly 10 digits
+      </div>
+    </div>
+
+    <button type="submit" [disabled]="memberForm.invalid">
+      {{ editing ? 'Update' : 'Add' }}
+    </button>
+    <button type="button" (click)="resetForm()">Cancel</button>
+  </form>
+
+  <hr />
+
+  <h3>Members List</h3>
+  <ul>
+    <li *ngFor="let m of members">
+      {{ m.name }} - {{ m.email }} - {{ m.phone }}
+      <button (click)="editMember(m)">Edit</button>
+      <button (click)="deleteMember(m.memberId)">Delete</button>
+    </li>
+  </ul>
+</div>

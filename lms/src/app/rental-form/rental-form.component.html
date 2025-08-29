@@ -1,0 +1,24 @@
+<form (ngSubmit)="saveRental()">
+  <label>Member:</label>
+  <select [(ngModel)]="rental.memberId" name="memberId" required>
+    <option *ngFor="let m of members" [value]="m.memberId">{{ m.name }}</option>
+  </select>
+
+  <label>Book:</label>
+  <select [(ngModel)]="rental.bookId" name="bookId" required>
+    <option *ngFor="let b of books" [value]="b.bookId">{{ b.title }}</option>
+  </select>
+
+  <div *ngIf="!rental.borrow_id">
+    <label>Borrow Date:</label>
+    <input type="date" [(ngModel)]="rental.borrow_date" name="borrow_date" required />
+  </div>
+
+  <div *ngIf="rental.borrow_id">
+    <label>Return Date:</label>
+    <input type="date" [(ngModel)]="rental.return_date" name="return_date" />
+  </div>
+
+  <button type="submit">{{ rental.borrow_id ? 'Update' : 'Add' }} Rental</button>
+  <button type="button" (click)="cancel.emit()">Cancel</button>
+</form>

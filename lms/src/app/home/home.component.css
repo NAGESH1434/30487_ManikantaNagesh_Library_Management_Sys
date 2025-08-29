@@ -1,0 +1,17 @@
+.home-container {
+  text-align: center;
+  margin-top: 40px;
+}
+
+.home-container h1 {
+  color: #2c3e50;
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+.home-image {
+  max-width: 400px;
+  width: 100%;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
